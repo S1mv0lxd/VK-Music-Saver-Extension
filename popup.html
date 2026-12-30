@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VK Музыка — Скачать</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header class="popup__header">
+      <img class="popup__logo" src="icons/icon48.png" width="38" height="38" alt="">
+      <div class="popup__heading">
+        <h1 class="popup__title">VK Музыка — Скачать</h1>
+        <p class="popup__subtitle">Только для личного использования · <span id="version-label">v1.0.3</span></p>
+      </div>
+    </header>
+
+    <section class="card card--switch" aria-label="Настройки расширения">
+      <label class="switch" for="enable-toggle">
+        <span class="switch__text">
+          <span class="switch__title">Кнопка «Скачать» на странице</span>
+          <span class="switch__hint">Выключите, чтобы скрыть кнопки, не удаляя расширение.</span>
+        </span>
+        <input class="switch__input" id="enable-toggle" type="checkbox" checked>
+        <span class="switch__track" aria-hidden="true"></span>
+      </label>
+    </section>
+
+    <section class="card" aria-labelledby="page-heading">
+      <div class="page-status">
+        <span class="page-status__dot" id="page-dot" data-tone="neutral" aria-hidden="true"></span>
+        <div class="page-status__text">
+          <h2 class="card__title" id="page-heading">Страница</h2>
+          <p class="page-status__title" id="page-status" role="status" aria-live="polite">Проверяем вкладку…</p>
+          <p class="page-status__details" id="page-details"></p>
+        </div>
+      </div>
+      <div class="page-actions">
+        <button class="button button--primary" id="batch-button" type="button" disabled>Скачать видимые треки</button>
+        <button class="button button--secondary" id="open-vk-button" type="button" hidden>Открыть VK Музыку</button>
+      </div>
+    </section>
+
+    <section class="card card--history" aria-labelledby="history-heading">
+      <div class="card__header">
+        <h2 class="card__title" id="history-heading">
+          Последние скачивания
+          <span class="count-badge" id="history-count" hidden></span>
+        </h2>
+        <button class="button button--ghost" id="clear-button" type="button" disabled>Очистить</button>
+      </div>
+      <p class="empty-state" id="status-empty">История пока пуста. Нажмите «Скачать» рядом с треком на странице VK Музыки.</p>
+      <ul class="status-list" id="status-list" aria-live="polite" hidden></ul>
+    </section>
+
+    <footer class="popup__footer">
+      Скачиваются только треки, для которых страница уже предоставила прямую ссылку на аудиофайл.
+      Соблюдайте авторские права и правила платформы.
+    </footer>
+  </main>
+  <script src="popup.js" defer></script>
+</body>
+</html>

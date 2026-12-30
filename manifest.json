@@ -1,0 +1,69 @@
+{
+  "manifest_version": 3,
+  "name": "VK Музыка — Скачать",
+  "short_name": "VK Music Downloader",
+  "version": "1.0.3",
+  "description": "Кнопка «Скачать» для доступных треков VK Музыки. Только для личного законного использования.",
+  "minimum_chrome_version": "111",
+  "permissions": [
+    "downloads",
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://vk.com/*",
+    "https://vk.ru/*",
+    "https://music.vk.com/*",
+    "https://music.vk.ru/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "VK Музыка — Скачать",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://vk.com/*",
+        "https://vk.ru/*",
+        "https://music.vk.com/*",
+        "https://music.vk.ru/*"
+      ],
+      "js": [
+        "vk-page-bridge.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://vk.com/*",
+        "https://vk.ru/*",
+        "https://music.vk.com/*",
+        "https://music.vk.ru/*"
+      ],
+      "js": [
+        "vk-adapter.js",
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}
